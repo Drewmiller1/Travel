@@ -9,6 +9,7 @@ import {
   updateUserSettings,
 } from "./api";
 import { signOut } from "./auth";
+import MapView from "./MapView";
 
 function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(() =>
@@ -136,6 +137,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
   const [formData, setFormData] = useState({ title: "", description: "", budget: "", dates: "", tags: "", column: "dreams", continent: "north_america", rating: null, latitude: "", longitude: "" });
   const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState("dreams");
+  const [showMapView, setShowMapView] = useState(false);
   const [animatingCards, setAnimatingCards] = useState(new Set());
   const reorderTimeoutRef = useRef(null);
 
@@ -596,6 +598,10 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
     );
   }
 
+  if (showMapView) {
+    return <MapView cards={cards} onClose={() => setShowMapView(false)} />;
+  }
+
   return (
     <div style={{ minHeight: "100vh", background: "linear-gradient(175deg, #f5eed6 0%, #efe4c8 30%, #f0e8d0 60%, #e8dfc2 100%)", fontFamily: "'Courier New', monospace", color: "#2e2410", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, background: `radial-gradient(ellipse at 20% 50%, rgba(184,134,11,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(160,82,45,0.05) 0%, transparent 40%), radial-gradient(ellipse at 50% 80%, rgba(139,109,20,0.04) 0%, transparent 50%)` }} />
@@ -671,6 +677,10 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
           {isMobile ? (
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
               {!demoMode && <SaveIndicator />}
+              <button
+                onClick={() => setShowMapView(true)}
+                style={{ padding: "8px 10px", fontSize: "18px", background: "rgba(14,85,101,0.08)", border: "1px solid rgba(14,85,101,0.22)", borderRadius: "5px", color: "#0e5565", cursor: "pointer", minHeight: "44px", minWidth: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}
+              >🧭</button>
               {demoMode ? (
                 <button onClick={() => onSignOut?.()}
                   style={{ padding: "8px 12px", fontSize: "13px", fontWeight: "700", background: "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)", border: "2px solid rgba(154,109,0,0.35)", borderRadius: "5px", color: "#3d2a08", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", whiteSpace: "nowrap", minHeight: "44px" }}>
@@ -684,6 +694,19 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
           ) : (
             <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
               {!demoMode && <SaveIndicator />}
+              <button
+                onClick={() => setShowMapView(true)}
+                style={{
+                  padding: "6px 14px", fontSize: "11px", fontWeight: "700",
+                  background: "rgba(14,85,101,0.08)", border: "1px solid rgba(14,85,101,0.25)",
+                  borderRadius: "5px", color: "#0e5565", cursor: "pointer",
+                  letterSpacing: "1px", textTransform: "uppercase",
+                  fontFamily: "'Courier New', monospace", transition: "all 0.2s",
+                  display: "flex", alignItems: "center", gap: "5px",
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(14,85,101,0.16)"; e.currentTarget.style.borderColor = "rgba(14,85,101,0.4)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(14,85,101,0.08)"; e.currentTarget.style.borderColor = "rgba(14,85,101,0.25)"; }}
+              >🧭 Map View</button>
               {[
                 { label: "Dreaming", val: stats.dreams, color: "#8a6508" },
                 { label: "Planning", val: stats.planning, color: "#6a5010" },
