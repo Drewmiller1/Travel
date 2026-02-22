@@ -535,7 +535,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
     }
 
     return (
-      <div style={{ display: "flex", gap: "16px", padding: "20px", overflowX: "auto", minHeight: "calc(100vh - 110px)" }}>
+      <div style={{ display: "flex", gap: "16px", padding: "20px", overflowX: "auto", minHeight: "calc(100vh - 155px)" }}>
         {COLUMNS.map(col => {
           const colCards = cards.filter(c => c.column === col.id);
           const zoneId = `col-${col.id}`;
@@ -607,10 +607,12 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
       <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, background: `radial-gradient(ellipse at 20% 50%, rgba(184,134,11,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(160,82,45,0.05) 0%, transparent 40%), radial-gradient(ellipse at 50% 80%, rgba(139,109,20,0.04) 0%, transparent 50%)` }} />
       <div style={{ position: "fixed", bottom: "-100px", right: "-100px", width: "400px", height: "400px", opacity: 0.06, fontSize: "400px", pointerEvents: "none", zIndex: 0 }}>🧭</div>
 
-      <header style={{ position: "sticky", top: 0, zIndex: 20, padding: isMobile ? "10px 16px 0" : "18px 28px 14px", borderBottom: "2px solid rgba(100,80,20,0.22)", background: "linear-gradient(180deg, rgba(245,238,214,0.98) 0%, rgba(239,228,200,0.95) 100%)", backdropFilter: "blur(8px)" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: isMobile ? "8px" : "16px" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 20, borderBottom: "2px solid rgba(100,80,20,0.22)", background: "linear-gradient(180deg, rgba(245,238,214,0.98) 0%, rgba(239,228,200,0.95) 100%)", backdropFilter: "blur(8px)" }}>
+
+        {/* ── Row 1: Brand identity + Controls ── */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: isMobile ? "8px" : "16px", padding: isMobile ? "10px 16px 0" : "14px 28px 12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: isMobile ? "10px" : "14px", minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: isMobile ? "24px" : "32px", filter: "drop-shadow(0 2px 4px rgba(100,80,20,0.2))", animation: "float 3s ease-in-out infinite", flexShrink: 0 }}>🏺</div>
+            <div style={{ fontSize: isMobile ? "24px" : "30px", filter: "drop-shadow(0 2px 4px rgba(100,80,20,0.2))", animation: "float 3s ease-in-out infinite", flexShrink: 0 }}>🏺</div>
             <div style={{ minWidth: 0 }}>
               {editingTitle ? (
                 <input
@@ -620,7 +622,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
                   onBlur={handleTitleBlur}
                   onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
                   style={{
-                    margin: 0, fontSize: isMobile ? "18px" : "24px", fontWeight: "bold", fontFamily: "'Georgia', serif",
+                    margin: 0, fontSize: isMobile ? "18px" : "22px", fontWeight: "bold", fontFamily: "'Georgia', serif",
                     color: "#3d2a08", letterSpacing: isMobile ? "1px" : "3px", textTransform: "uppercase",
                     background: "rgba(255,253,245,0.8)", border: "1px solid rgba(120,90,20,0.3)",
                     borderRadius: "4px", padding: "2px 8px", outline: "none", width: "100%",
@@ -632,7 +634,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
                   onClick={() => setEditingTitle(true)}
                   title="Click to edit"
                   style={{
-                    margin: 0, fontSize: isMobile ? "18px" : "24px", fontWeight: "bold", fontFamily: "'Georgia', serif",
+                    margin: 0, fontSize: isMobile ? "18px" : "22px", fontWeight: "bold", fontFamily: "'Georgia', serif",
                     color: "#3d2a08", textShadow: "0 1px 2px rgba(100,80,20,0.1)", letterSpacing: isMobile ? "1px" : "3px",
                     textTransform: "uppercase", cursor: "pointer", borderBottom: "1px dashed transparent",
                     transition: "border-color 0.2s", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
@@ -641,65 +643,65 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
                   onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = "transparent"}
                 >{boardTitle}</h1>
               )}
-              {!isMobile && (
-                editingSubtitle ? (
-                  <input
-                    ref={subtitleInputRef}
-                    value={boardSubtitle}
-                    onChange={(e) => setBoardSubtitle(e.target.value)}
-                    onBlur={handleSubtitleBlur}
-                    onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-                    style={{
-                      margin: "3px 0 0", fontSize: "12px", letterSpacing: "3px", color: "#6a5530",
-                      textTransform: "uppercase", fontWeight: "500",
-                      background: "rgba(255,253,245,0.8)", border: "1px solid rgba(120,90,20,0.3)",
-                      borderRadius: "4px", padding: "2px 8px", outline: "none", width: "100%",
-                      maxWidth: "400px", fontFamily: "'Courier New', monospace",
-                    }}
-                  />
-                ) : (
-                  <p
-                    onClick={() => setEditingSubtitle(true)}
-                    title="Click to edit"
-                    style={{
-                      margin: "3px 0 0", fontSize: "12px", letterSpacing: "3px", color: "#6a5530",
-                      textTransform: "uppercase", fontWeight: "500", cursor: "pointer",
-                      borderBottom: "1px dashed transparent", transition: "border-color 0.2s",
-                      display: "inline-block",
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.borderBottomColor = "rgba(100,80,20,0.3)"}
-                    onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = "transparent"}
-                  >{boardSubtitle}</p>
-                )
+              {editingSubtitle ? (
+                <input
+                  ref={subtitleInputRef}
+                  value={boardSubtitle}
+                  onChange={(e) => setBoardSubtitle(e.target.value)}
+                  onBlur={handleSubtitleBlur}
+                  onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
+                  style={{
+                    margin: "3px 0 0", fontSize: isMobile ? "10px" : "11px", letterSpacing: isMobile ? "1px" : "2.5px", color: "#6a5530",
+                    textTransform: "uppercase", fontWeight: "500",
+                    background: "rgba(255,253,245,0.8)", border: "1px solid rgba(120,90,20,0.3)",
+                    borderRadius: "4px", padding: "2px 8px", outline: "none", width: "100%",
+                    maxWidth: "400px", fontFamily: "'Courier New', monospace",
+                  }}
+                />
+              ) : (
+                <p
+                  onClick={() => setEditingSubtitle(true)}
+                  title="Click to edit"
+                  style={{
+                    margin: "3px 0 0", fontSize: isMobile ? "10px" : "11px", letterSpacing: isMobile ? "1px" : "2.5px", color: "#6a5530",
+                    textTransform: "uppercase", fontWeight: "500", cursor: "pointer",
+                    borderBottom: "1px dashed transparent", transition: "border-color 0.2s",
+                    display: "inline-block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%",
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.borderBottomColor = "rgba(100,80,20,0.3)"}
+                  onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = "transparent"}
+                >{boardSubtitle}</p>
               )}
             </div>
           </div>
+
+          {/* Controls */}
           {isMobile ? (
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
               {!demoMode && <SaveIndicator />}
               <button
                 onClick={() => setShowMapView(true)}
-                style={{ padding: "8px 10px", fontSize: "18px", background: "rgba(14,85,101,0.08)", border: "1px solid rgba(14,85,101,0.22)", borderRadius: "5px", color: "#0e5565", cursor: "pointer", minHeight: "44px", minWidth: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}
+                style={{ padding: "8px 10px", fontSize: "18px", background: "rgba(14,85,101,0.08)", border: "1px solid rgba(14,85,101,0.22)", borderRadius: "6px", color: "#0e5565", cursor: "pointer", minHeight: "44px", minWidth: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}
               >🧭</button>
               {demoMode ? (
                 <button onClick={() => onSignOut?.()}
-                  style={{ padding: "8px 12px", fontSize: "13px", fontWeight: "700", background: "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)", border: "2px solid rgba(154,109,0,0.35)", borderRadius: "5px", color: "#3d2a08", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", whiteSpace: "nowrap", minHeight: "44px" }}>
+                  style={{ padding: "8px 12px", fontSize: "13px", fontWeight: "700", background: "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)", border: "2px solid rgba(154,109,0,0.35)", borderRadius: "6px", color: "#3d2a08", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", whiteSpace: "nowrap", minHeight: "44px" }}>
                   📜 Sign Up</button>
               ) : (
                 <button onClick={async () => { await signOut(); onSignOut?.(); }}
-                  style={{ padding: "8px 12px", fontSize: "13px", fontWeight: "700", background: "rgba(138,26,26,0.06)", border: "1px solid rgba(138,26,26,0.2)", borderRadius: "5px", color: "#8a1a1a", cursor: "pointer", fontFamily: "'Courier New', monospace", whiteSpace: "nowrap", minHeight: "44px", minWidth: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  style={{ padding: "8px 12px", fontSize: "13px", fontWeight: "700", background: "rgba(138,26,26,0.06)", border: "1px solid rgba(138,26,26,0.2)", borderRadius: "6px", color: "#8a1a1a", cursor: "pointer", fontFamily: "'Courier New', monospace", whiteSpace: "nowrap", minHeight: "44px", minWidth: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   🚪</button>
               )}
             </div>
           ) : (
-            <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "8px", alignItems: "center", flexShrink: 0 }}>
               {!demoMode && <SaveIndicator />}
               <button
                 onClick={() => setShowMapView(true)}
                 style={{
-                  padding: "6px 14px", fontSize: "11px", fontWeight: "700",
+                  padding: "7px 14px", fontSize: "11px", fontWeight: "700",
                   background: "rgba(14,85,101,0.08)", border: "1px solid rgba(14,85,101,0.25)",
-                  borderRadius: "5px", color: "#0e5565", cursor: "pointer",
+                  borderRadius: "6px", color: "#0e5565", cursor: "pointer",
                   letterSpacing: "1px", textTransform: "uppercase",
                   fontFamily: "'Courier New', monospace", transition: "all 0.2s",
                   display: "flex", alignItems: "center", gap: "5px",
@@ -707,39 +709,58 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
                 onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(14,85,101,0.16)"; e.currentTarget.style.borderColor = "rgba(14,85,101,0.4)"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(14,85,101,0.08)"; e.currentTarget.style.borderColor = "rgba(14,85,101,0.25)"; }}
               >🧭 Map View</button>
-              {[
-                { label: "Dreaming", val: stats.dreams, color: "#8a6508" },
-                { label: "Planning", val: stats.planning, color: "#6a5010" },
-                { label: "Booked", val: stats.booked, color: "#1a6a3a" },
-                { label: "Conquered", val: stats.completed, color: "#6e3a18" },
-              ].map(s => (
-                <div key={s.label} style={{ textAlign: "center" }}>
-                  <div style={{ fontSize: "22px", fontWeight: "bold", color: s.color, fontFamily: "'Georgia', serif" }}>{s.val}</div>
-                  <div style={{ fontSize: "10px", fontWeight: "600", letterSpacing: "1.5px", color: "#5a4828", textTransform: "uppercase" }}>{s.label}</div>
-                </div>
-              ))}
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "4px", paddingLeft: "16px", borderLeft: "1px solid rgba(100,80,20,0.15)" }}>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: "11px", fontWeight: "600", color: "#3d2a08", maxWidth: "140px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{demoMode ? "Demo Explorer" : (user?.email || "Explorer")}</div>
-                  <div style={{ fontSize: "9px", color: "#8a7a58", letterSpacing: "1px", textTransform: "uppercase" }}>{demoMode ? "DEMO MODE" : "ADVENTURER"}</div>
-                </div>
-                {demoMode ? (
-                  <button onClick={() => onSignOut?.()}
-                    style={{ padding: "6px 12px", fontSize: "10px", fontWeight: "700", background: "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)", border: "2px solid rgba(154,109,0,0.35)", borderRadius: "5px", color: "#3d2a08", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", transition: "all 0.2s", whiteSpace: "nowrap" }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(154,109,0,0.25) 0%, rgba(120,85,10,0.25) 100%)"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)"; }}
-                  >📜 Sign Up</button>
-                ) : (
-                  <button onClick={async () => { await signOut(); onSignOut?.(); }}
-                    style={{ padding: "6px 12px", fontSize: "10px", fontWeight: "700", background: "rgba(138,26,26,0.06)", border: "1px solid rgba(138,26,26,0.2)", borderRadius: "5px", color: "#8a1a1a", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", transition: "all 0.2s", whiteSpace: "nowrap" }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(138,26,26,0.12)"; e.currentTarget.style.borderColor = "rgba(138,26,26,0.35)"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(138,26,26,0.06)"; e.currentTarget.style.borderColor = "rgba(138,26,26,0.2)"; }}
-                  >🚪 Sign Out</button>
-                )}
+              <div style={{ width: "1px", height: "28px", background: "rgba(100,80,20,0.15)", margin: "0 4px" }} />
+              <div style={{ textAlign: "right", marginRight: "2px" }}>
+                <div style={{ fontSize: "11px", fontWeight: "600", color: "#3d2a08", maxWidth: "160px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{demoMode ? "Demo Explorer" : (user?.email || "Explorer")}</div>
+                <div style={{ fontSize: "9px", color: "#8a7a58", letterSpacing: "1px", textTransform: "uppercase" }}>{demoMode ? "DEMO MODE" : "ADVENTURER"}</div>
               </div>
+              {demoMode ? (
+                <button onClick={() => onSignOut?.()}
+                  style={{ padding: "7px 14px", fontSize: "10px", fontWeight: "700", background: "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)", border: "2px solid rgba(154,109,0,0.35)", borderRadius: "6px", color: "#3d2a08", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", transition: "all 0.2s", whiteSpace: "nowrap" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(154,109,0,0.25) 0%, rgba(120,85,10,0.25) 100%)"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(154,109,0,0.15) 0%, rgba(120,85,10,0.15) 100%)"; }}
+                >📜 Sign Up</button>
+              ) : (
+                <button onClick={async () => { await signOut(); onSignOut?.(); }}
+                  style={{ padding: "7px 14px", fontSize: "10px", fontWeight: "700", background: "rgba(138,26,26,0.06)", border: "1px solid rgba(138,26,26,0.2)", borderRadius: "6px", color: "#8a1a1a", cursor: "pointer", letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Courier New', monospace", transition: "all 0.2s", whiteSpace: "nowrap" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(138,26,26,0.12)"; e.currentTarget.style.borderColor = "rgba(138,26,26,0.35)"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(138,26,26,0.06)"; e.currentTarget.style.borderColor = "rgba(138,26,26,0.2)"; }}
+                >🚪 Sign Out</button>
+              )}
             </div>
           )}
         </div>
+
+        {/* ── Row 2: Mission Status Bar (desktop only) ── */}
+        {!isMobile && (
+          <div style={{ display: "flex", borderTop: "1px solid rgba(100,80,20,0.13)", background: "linear-gradient(180deg, rgba(228,214,176,0.45) 0%, rgba(220,206,166,0.35) 100%)" }}>
+            {[
+              { col: COLUMNS[0], count: stats.dreams,    color: "#8a6508", accentColor: "rgba(138,101,8,0.55)" },
+              { col: COLUMNS[1], count: stats.planning,  color: "#5a4010", accentColor: "rgba(90,64,16,0.5)" },
+              { col: COLUMNS[2], count: stats.booked,    color: "#1a6a3a", accentColor: "rgba(26,106,58,0.55)" },
+              { col: COLUMNS[3], count: stats.completed, color: "#6e3a18", accentColor: "rgba(110,58,24,0.55)" },
+            ].map((s, i) => (
+              <div key={s.col.id} style={{
+                flex: 1, display: "flex", alignItems: "center", gap: "11px",
+                padding: "9px 20px 9px",
+                borderRight: i < 3 ? "1px solid rgba(100,80,20,0.1)" : "none",
+                borderLeft: `3px solid ${s.accentColor}`,
+              }}>
+                <span style={{ fontSize: "20px", flexShrink: 0, filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }}>{s.col.icon}</span>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+                    <span style={{ fontSize: "22px", fontWeight: "bold", color: s.color, fontFamily: "'Georgia', serif", lineHeight: 1 }}>{s.count}</span>
+                    <span style={{ fontSize: "9px", fontWeight: "700", color: s.color, letterSpacing: "1.5px", textTransform: "uppercase", opacity: 0.75 }}>
+                      {s.col.id === "dreams" ? "dreaming" : s.col.id === "planning" ? "planning" : s.col.id === "booked" ? "booked" : "conquered"}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: "9px", color: "#7a6540", letterSpacing: "0.5px", marginTop: "1px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.col.subtitle}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* ── Mobile Tab Bar (column navigation) ── */}
         {isMobile && (
           <div style={{ display: "flex", marginTop: "8px", borderTop: "1px solid rgba(100,80,20,0.1)" }}>
