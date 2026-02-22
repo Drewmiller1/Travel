@@ -8,6 +8,7 @@ import {
   fetchUserSettings,
   updateUserSettings,
 } from "./api";
+import LOCATION_PRESETS from "./locationPresets";
 import { signOut } from "./auth";
 import MapView from "./MapView";
 
@@ -48,69 +49,6 @@ const TAG_COLORS = {
   zen: "#1e4a58", beach: "#0a5262", wildlife: "#4a4010",
 };
 const getTagColor = (tag) => TAG_COLORS[tag] || "#5c4010";
-
-/* ── Well-known locations for quick coordinate lookup ── */
-const LOCATION_PRESETS = [
-  { name: "Amsterdam, Netherlands", lat: 52.3676, lng: 4.9041 },
-  { name: "Venice, Italy", lat: 45.4408, lng: 12.3155 },
-  { name: "Florence, Italy", lat: 43.7696, lng: 11.2558 },
-  { name: "Milan, Italy", lat: 45.4642, lng: 9.1900 },
-  { name: "Naples, Italy", lat: 40.8518, lng: 14.2681 },
-  { name: "Vienna, Austria", lat: 48.2082, lng: 16.3738 },
-  { name: "Budapest, Hungary", lat: 47.4979, lng: 19.0402 },
-  { name: "Berlin, Germany", lat: 52.5200, lng: 13.4050 },
-  { name: "Munich, Germany", lat: 48.1351, lng: 11.5820 },
-  { name: "Zurich, Switzerland", lat: 47.3769, lng: 8.5417 },
-  { name: "Geneva, Switzerland", lat: 46.2044, lng: 6.1432 },
-  { name: "Interlaken, Switzerland", lat: 46.6863, lng: 7.8632 },
-  { name: "Brussels, Belgium", lat: 50.8503, lng: 4.3517 },
-  { name: "Copenhagen, Denmark", lat: 55.6761, lng: 12.5683 },
-  { name: "Stockholm, Sweden", lat: 59.3293, lng: 18.0686 },
-  { name: "Oslo, Norway", lat: 59.9139, lng: 10.7522 },
-  { name: "Helsinki, Finland", lat: 60.1699, lng: 24.9384 },
-  { name: "Edinburgh, UK", lat: 55.9533, lng: -3.1883 },
-  { name: "Dublin, Ireland", lat: 53.3498, lng: -6.2603 },
-  { name: "Paris, France", lat: 48.8566, lng: 2.3522 },
-  { name: "Tokyo, Japan", lat: 35.6762, lng: 139.6503 },
-  { name: "New York, USA", lat: 40.7128, lng: -74.0060 },
-  { name: "London, UK", lat: 51.5074, lng: -0.1278 },
-  { name: "Rome, Italy", lat: 41.9028, lng: 12.4964 },
-  { name: "Sydney, Australia", lat: -33.8688, lng: 151.2093 },
-  { name: "Cairo, Egypt", lat: 30.0444, lng: 31.2357 },
-  { name: "Rio de Janeiro, Brazil", lat: -22.9068, lng: -43.1729 },
-  { name: "Cape Town, South Africa", lat: -33.9249, lng: 18.4241 },
-  { name: "Machu Picchu, Peru", lat: -13.1631, lng: -72.5450 },
-  { name: "Petra, Jordan", lat: 30.3285, lng: 35.4444 },
-  { name: "Kyoto, Japan", lat: 35.0116, lng: 135.7681 },
-  { name: "Barcelona, Spain", lat: 41.3874, lng: 2.1686 },
-  { name: "Bangkok, Thailand", lat: 13.7563, lng: 100.5018 },
-  { name: "Reykjavik, Iceland", lat: 64.1466, lng: -21.9426 },
-  { name: "Istanbul, Turkey", lat: 41.0082, lng: 28.9784 },
-  { name: "Marrakech, Morocco", lat: 31.6295, lng: -7.9811 },
-  { name: "Buenos Aires, Argentina", lat: -34.6037, lng: -58.3816 },
-  { name: "Dubai, UAE", lat: 25.2048, lng: 55.2708 },
-  { name: "Cusco, Peru", lat: -13.5320, lng: -71.9675 },
-  { name: "Athens, Greece", lat: 37.9838, lng: 23.7275 },
-  { name: "Bali, Indonesia", lat: -8.3405, lng: 115.0920 },
-  { name: "Grand Canyon, USA", lat: 36.1069, lng: -112.1129 },
-  { name: "Serengeti, Tanzania", lat: -2.3333, lng: 34.8333 },
-  { name: "Great Barrier Reef, Australia", lat: -18.2871, lng: 147.6992 },
-  { name: "Santorini, Greece", lat: 36.3932, lng: 25.4615 },
-  { name: "Angkor Wat, Cambodia", lat: 13.4125, lng: 103.8670 },
-  { name: "Banff, Canada", lat: 51.1784, lng: -115.5708 },
-  { name: "Queenstown, New Zealand", lat: -45.0312, lng: 168.6626 },
-  { name: "Havana, Cuba", lat: 23.1136, lng: -82.3666 },
-  { name: "Lisbon, Portugal", lat: 38.7223, lng: -9.1393 },
-  { name: "Prague, Czech Republic", lat: 50.0755, lng: 14.4378 },
-  { name: "Nairobi, Kenya", lat: -1.2921, lng: 36.8219 },
-  { name: "Mexico City, Mexico", lat: 19.4326, lng: -99.1332 },
-  { name: "Chiang Mai, Thailand", lat: 18.7883, lng: 98.9853 },
-  { name: "Dubrovnik, Croatia", lat: 42.6507, lng: 18.0944 },
-  { name: "Patagonia, Argentina", lat: -41.8101, lng: -68.9063 },
-  { name: "Galápagos Islands, Ecuador", lat: -0.9538, lng: -90.9656 },
-  { name: "Amalfi Coast, Italy", lat: 40.6340, lng: 14.6027 },
-  { name: "Yellowstone, USA", lat: 44.4280, lng: -110.5885 },
-];
 
 /* ── Demo sample data (mirrors the DB seed for real users) ── */
 const DEMO_CARDS = [
