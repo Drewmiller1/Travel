@@ -392,7 +392,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
           style={{
             background: "linear-gradient(135deg, #fffdf5 0%, #f7f0dc 100%)",
             border: draggedCard?.id === card.id ? "1px dashed rgba(138,101,8,0.4)" : "1px solid rgba(120,90,20,0.18)",
-            borderRadius: "8px", padding: "11px", cursor: "grab", transition: "border 0.2s, opacity 0.2s, box-shadow 0.2s",
+            borderRadius: "8px", padding: isMobile ? "11px" : "13px 14px", cursor: "grab", transition: "border 0.2s, opacity 0.2s, box-shadow 0.2s",
             opacity: draggedCard?.id === card.id ? 0.35 : 1,
             animation: animatingCards.has(card.id) ? "slideIn 0.4s ease-out" : "none",
             position: "relative", overflow: "hidden", boxShadow: "0 1px 4px rgba(100,80,20,0.08)",
@@ -473,15 +473,15 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
     }
 
     return (
-      <div style={{ display: "flex", gap: "16px", padding: "20px", overflowX: "auto", minHeight: "calc(100vh - 155px)" }}>
+      <div style={{ display: "flex", gap: "20px", padding: "20px 32px", overflowX: "auto", minHeight: "calc(100vh - 155px)" }}>
         {COLUMNS.map(col => {
           const colCards = cards.filter(c => c.column === col.id);
           const zoneId = `col-${col.id}`;
           const isZoneOver = dropTarget?.zone === zoneId;
           return (
             <div key={col.id} onDragOver={(e) => handleZoneDragOver(e, zoneId)} onDragLeave={() => setDropTarget(prev => prev?.zone === zoneId ? null : prev)} onDrop={(e) => handleZoneDropFlat(e, col.id)}
-              style={{ flex: "1 0 260px", maxWidth: "360px", minWidth: "260px", background: isZoneOver ? "linear-gradient(180deg, rgba(154,109,0,0.08) 0%, rgba(245,238,214,0.6) 100%)" : "linear-gradient(180deg, rgba(240,232,208,0.5) 0%, rgba(232,223,194,0.35) 100%)", borderRadius: "12px", border: isZoneOver ? "1px solid rgba(120,90,20,0.3)" : "1px solid rgba(100,80,20,0.12)", transition: "all 0.3s ease", display: "flex", flexDirection: "column", boxShadow: "0 2px 8px rgba(100,80,20,0.06)" }}>
-              <div style={{ padding: "14px 14px 10px", borderBottom: "1px solid rgba(100,80,20,0.1)" }}>
+              style={{ flex: "1 1 280px", maxWidth: "460px", minWidth: "270px", background: isZoneOver ? "linear-gradient(180deg, rgba(154,109,0,0.08) 0%, rgba(245,238,214,0.6) 100%)" : "linear-gradient(180deg, rgba(240,232,208,0.5) 0%, rgba(232,223,194,0.35) 100%)", borderRadius: "12px", border: isZoneOver ? "1px solid rgba(120,90,20,0.3)" : "1px solid rgba(100,80,20,0.12)", transition: "all 0.3s ease", display: "flex", flexDirection: "column", boxShadow: "0 2px 8px rgba(100,80,20,0.06)" }}>
+              <div style={{ padding: "14px 16px 10px", borderBottom: "1px solid rgba(100,80,20,0.1)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                     <span style={{ fontSize: "16px" }}>{col.icon}</span>
@@ -493,7 +493,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
                   <span style={{ background: "rgba(154,109,0,0.1)", borderRadius: "50%", width: "26px", height: "26px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#3d2a08", fontWeight: "bold" }}>{colCards.length}</span>
                 </div>
               </div>
-              <div style={{ flex: 1, padding: "8px", display: "flex", flexDirection: "column", gap: "6px", overflowY: "auto", maxHeight: "calc(100vh - 220px)" }}>
+              <div style={{ flex: 1, padding: "10px", display: "flex", flexDirection: "column", gap: "8px", overflowY: "auto", maxHeight: "calc(100vh - 220px)" }}>
                 {colCards.map(card => renderCard(card, col.id))}
                 {isZoneOver && colCards.length === 0 && <DropIndicator />}
                 <button onClick={() => openAddModal(col.id)}
@@ -548,7 +548,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
       <header style={{ position: "sticky", top: 0, zIndex: 20, borderBottom: "2px solid rgba(100,80,20,0.22)", background: "linear-gradient(180deg, rgba(245,238,214,0.98) 0%, rgba(239,228,200,0.95) 100%)", backdropFilter: "blur(8px)" }}>
 
         {/* ── Row 1: Brand identity + Controls ── */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: isMobile ? "8px" : "16px", padding: isMobile ? "10px 16px 0" : "14px 28px 12px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: isMobile ? "8px" : "16px", padding: isMobile ? "10px 16px 0" : "14px 32px 12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: isMobile ? "10px" : "14px", minWidth: 0, flex: 1 }}>
             <div style={{ fontSize: isMobile ? "24px" : "30px", filter: "drop-shadow(0 2px 4px rgba(100,80,20,0.2))", animation: "float 3s ease-in-out infinite", flexShrink: 0 }}>🏺</div>
             <div style={{ minWidth: 0 }}>
@@ -680,7 +680,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
             ].map((s, i) => (
               <div key={s.col.id} style={{
                 flex: 1, display: "flex", alignItems: "center", gap: "11px",
-                padding: "9px 20px 9px",
+                padding: "9px 24px 9px",
                 borderRight: i < 3 ? "1px solid rgba(100,80,20,0.1)" : "none",
                 borderLeft: `3px solid ${s.accentColor}`,
               }}>
@@ -725,7 +725,7 @@ export default function VacationPlanner({ user, onSignOut, demoMode = false }) {
 
       {demoMode && (
         <div style={{
-          padding: isMobile ? "8px 16px" : "8px 28px", background: "linear-gradient(90deg, rgba(154,109,0,0.12) 0%, rgba(120,85,10,0.08) 100%)",
+          padding: isMobile ? "8px 16px" : "8px 32px", background: "linear-gradient(90deg, rgba(154,109,0,0.12) 0%, rgba(120,85,10,0.08) 100%)",
           borderBottom: "1px solid rgba(154,109,0,0.2)",
           display: "flex", alignItems: "center", justifyContent: "center", gap: isMobile ? "6px" : "10px",
           fontSize: isMobile ? "13px" : "12px", color: "#5a4000", fontWeight: "600", letterSpacing: "0.5px",
